@@ -68,9 +68,9 @@ class User extends Authenticatable
         return $this->belongsToMany(Company::class)->withTimestamps();
     }
 
-    public function branches(): BelongsToMany
+    public function accessibleBranches()
     {
-        return $this->belongsToMany(Branch::class)->withTimestamps();
+        return Branch::whereIn('company_id', $this->companies()->pluck('companies.id'));
     }
 
     public function currentCompany(): BelongsTo
