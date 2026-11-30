@@ -12,33 +12,9 @@
 
             <livewire:company-switcher />
 
-            <flux:sidebar.nav>
-                <flux:sidebar.group heading="MENU" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        Dashboard
-                    </flux:sidebar.item>
-                    <flux:sidebar.item icon="shopping-cart" href="#">Pembelian</flux:sidebar.item>
-                    <flux:sidebar.item icon="archive-box" href="#">Gudang</flux:sidebar.item>
-                    <flux:sidebar.item icon="tag" href="#">Penjualan</flux:sidebar.item>
-                    <flux:sidebar.item icon="banknotes" href="#">Keuangan</flux:sidebar.item>
-                </flux:sidebar.group>
-
-                <flux:sidebar.group heading="LAPORAN" class="grid">
-                    <flux:sidebar.item icon="chart-bar" href="#">Laporan</flux:sidebar.item>
-                </flux:sidebar.group>
-
-                <flux:sidebar.group heading="PENGATURAN" class="grid">
-                    <flux:sidebar.item icon="building-office-2" href="#">Perusahaan & Cabang</flux:sidebar.item>
-                    <flux:sidebar.item icon="users" href="#">Pengguna</flux:sidebar.item>
-                    <flux:sidebar.item icon="shield-check" href="#">Role & Hak Akses</flux:sidebar.item>
-                    <flux:sidebar.item icon="hashtag" href="#">Penomoran Dokumen</flux:sidebar.item>
-                    <flux:sidebar.item icon="check-badge" href="#">Aturan Approval</flux:sidebar.item>
-                    <flux:sidebar.item icon="cog-6-tooth" href="#">Pengaturan Umum</flux:sidebar.item>
-                    <flux:sidebar.item icon="clipboard-document-list" href="#">Log Aktivitas</flux:sidebar.item>
-                </flux:sidebar.group>
-            </flux:sidebar.nav>
-
-            <flux:spacer />
+            <div class="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+                <x-sidebar-menu />
+            </div>
 
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
