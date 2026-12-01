@@ -64,4 +64,17 @@ class Menu extends Model
 
         return $this->children->contains(fn ($child) => $child->isActiveFor($routeName));
     }
+
+    public static function trail(?string $routeName): \Illuminate\Support\Collection
+    {
+        $menu = $routeName ? static::where('route_name', $routeName)->first() : null;
+        $trail = collect();
+
+        while ($menu) {
+            $trail->prepend($menu);
+            $menu = $menu->parent;
+        }
+
+        return $trail;
+    }
 }
