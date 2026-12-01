@@ -8,6 +8,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@custom-variant sidebar-collapsed (&:where([data-sidebar-collapsed] *));
+
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
@@ -64,6 +66,14 @@ input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+@media (width >= 64rem) {
+    [data-sidebar-ready] [data-flux-sidebar] {
+        transition-property: width, padding;
+        transition-duration: 300ms;
+        transition-timing-function: ease-in-out;
+    }
 }
 
 /* \[:where(&)\]:size-4 {

@@ -15,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Modules\Foundation\Http\Middleware\SetPermissionCompany::class,
         ]);
+
+        $middleware->encryptCookies(except: [
+            'sidebar_collapsed',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
