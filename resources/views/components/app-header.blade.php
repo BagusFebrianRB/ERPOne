@@ -4,9 +4,11 @@
     $role = $user->getRoleNames()->first() ?? 'Pengguna';
 @endphp
 
-<header class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white px-5 py-3">
-    <div class="flex min-w-0 flex-col gap-0.5">
-        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-zinc-500">
+<header class="mb-6 flex items-center gap-3 rounded-3xl bg-white px-4 py-3 sm:px-5">
+    <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+
+    <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <nav aria-label="Breadcrumb" class="hidden items-center gap-1.5 text-xs text-zinc-500 sm:flex">
             @foreach ($trail as $crumb)
                 @unless ($loop->first)
                     <flux:icon.chevron-right class="size-3" />
@@ -14,11 +16,11 @@
                 <span @class(['font-semibold text-accent' => $loop->last])>{{ $crumb->label }}</span>
             @endforeach
         </nav>
-        <h1 class="truncate text-xl font-semibold text-zinc-900">{{ $trail->last()?->label ?? config('app.name') }}</h1>
+        <h1 class="truncate text-lg font-semibold text-zinc-900 sm:text-xl">{{ $trail->last()?->label ?? config('app.name') }}</h1>
     </div>
 
-    <div class="flex flex-1 items-center justify-end gap-2">
-        <label class="hidden h-11 max-w-sm flex-1 items-center gap-2 rounded-full bg-erp-surface px-4 md:flex">
+    <div class="flex shrink-0 items-center gap-2">
+        <label class="hidden h-11 w-72 items-center gap-2 rounded-full bg-erp-surface px-4 xl:flex">
             <flux:icon.magnifying-glass class="size-4 text-zinc-500" />
             <span class="sr-only">Cari</span>
             <input type="search" placeholder="Cari dokumen, item, customer"
@@ -27,7 +29,7 @@
         </label>
 
         <button type="button" aria-label="Approval"
-            class="flex size-11 items-center justify-center rounded-full border border-zinc-200 text-zinc-700 hover:bg-zinc-50">
+            class="hidden size-11 items-center justify-center rounded-full border border-zinc-200 text-zinc-700 hover:bg-zinc-50 sm:flex">
             <flux:icon.check-badge class="size-5" />
         </button>
 
@@ -36,17 +38,16 @@
             <flux:icon.bell class="size-5" />
         </button>
 
-        <flux:dropdown position="bottom" align="end" class="hidden lg:block">
-            <button type="button" class="flex items-center gap-3 rounded-full py-1 ps-1 pe-3 hover:bg-zinc-50">
-                <span
-                    class="flex size-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
+        <flux:dropdown position="bottom" align="end">
+            <button type="button" class="flex items-center gap-3 rounded-full p-0.5 hover:bg-zinc-50 sm:py-1 sm:ps-1 sm:pe-3">
+                <span class="flex size-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
                     {{ $user->initials() }}
                 </span>
-                <span class="flex flex-col text-start leading-tight">
+                <span class="hidden flex-col text-start leading-tight sm:flex">
                     <span class="text-sm font-semibold text-zinc-900">{{ $user->name }}</span>
                     <span class="text-xs text-zinc-500">{{ $role }}</span>
                 </span>
-                <flux:icon.chevron-down class="size-4 text-zinc-400" />
+                <flux:icon.chevron-down class="hidden size-4 text-zinc-400 sm:block" />
             </button>
 
             <flux:menu class="w-56">
@@ -59,8 +60,7 @@
                 <flux:menu.separator />
                 <form method="POST" action="{{ route('logout') }}" class="w-full">
                     @csrf
-                    <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle"
-                        class="w-full cursor-pointer">
+                    <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full cursor-pointer">
                         Log out
                     </flux:menu.item>
                 </form>
