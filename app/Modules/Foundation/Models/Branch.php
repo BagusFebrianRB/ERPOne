@@ -15,16 +15,23 @@ class Branch extends Model
         'code',
         'name',
         'address',
+        'province_id',
+        'city_id',
         'phone',
         'whatsapp',
         'email',
-        'city',
+        'is_office',
+        'is_warehouse',
+        'is_store',
         'is_active',
     ];
 
     protected function casts(): array
     {
         return [
+            'is_office' => 'boolean',
+            'is_warehouse' => 'boolean',
+            'is_store' => 'boolean',
             'is_active' => 'boolean',
         ];
     }
@@ -32,5 +39,15 @@ class Branch extends Model
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
+    }
+
+    public function province(): BelongsTo
+    {
+        return $this->belongsTo(Province::class);
+    }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
     }
 }
