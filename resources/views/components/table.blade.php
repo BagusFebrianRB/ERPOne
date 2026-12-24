@@ -3,7 +3,7 @@
         <table class="w-full text-sm">
             @isset($head)
                 <thead>
-                    <tr class="border-b border-zinc-100 text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                    <tr class="border-b border-zinc-200 bg-zinc-50 text-xs font-semibold uppercase tracking-wide text-zinc-500">
                         {{ $head }}
                     </tr>
                 </thead>
