@@ -146,19 +146,7 @@ new class extends Component {
 ?>
 
 <div class="flex flex-col gap-4">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <label class="flex h-11 w-full max-w-sm items-center gap-2 rounded-full bg-white px-4">
-            <flux:icon.magnifying-glass class="size-4 text-zinc-500" />
-            <span class="sr-only">Cari company</span>
-            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Cari kode atau nama company"
-                class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none placeholder:text-zinc-500">
-        </label>
-
-        <button type="button" wire:click="create"
-            class="flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white">
-            <flux:icon.plus class="size-4" /> Tambah company
-        </button>
-    </div>
+    <x-page-toolbar search-placeholder="Cari kode atau nama company" add-label="Tambah company" />
 
     <x-table>
         <x-slot:head>
@@ -184,17 +172,10 @@ new class extends Component {
                 <x-table.td hide-mobile>{{ $company->phone ?? '-' }}</x-table.td>
                 <x-table.td align="end" hide-mobile>{{ $company->branches_count }}</x-table.td>
                 <x-table.td>
-                    @if ($company->is_active)
-                        <x-badge color="green">Aktif</x-badge>
-                    @else
-                        <x-badge>Nonaktif</x-badge>
-                    @endif
+                    <x-status-badge :active="$company->is_active" />
                 </x-table.td>
                 <x-table.td align="end" hide-mobile>
-                    <button type="button" wire:click.stop="edit({{ $company->id }})"
-                        class="rounded-full border border-zinc-200 px-3 py-1 text-xs font-semibold text-zinc-700 hover:bg-white">
-                        Ubah
-                    </button>
+                    <x-table.edit-button :id="$company->id" />
                 </x-table.td>
             </x-table.row>
         @empty
@@ -202,62 +183,37 @@ new class extends Component {
         @endforelse
     </x-table>
 
-    <flux:modal wire:model.self="showForm" class="w-full md:w-[36rem]">
-        <form wire:submit="save" class="flex flex-col gap-5">
-            <flux:heading size="lg">{{ $editingId ? 'Ubah company' : 'Tambah company' }}</flux:heading>
-
-            <div class="grid gap-4 sm:grid-cols-3">
-                <flux:input wire:model="code" label="Kode" class="uppercase" />
-                <div class="sm:col-span-2">
-                    <flux:input wire:model="name" label="Nama" />
-                </div>
+    <x-form-modal entity="company" :editing="$editingId">
+        <div class="grid gap-4 sm:grid-cols-3">
+            <flux:input wire:model="code" label="Kode" class="uppercase" />
+            <div class="sm:col-span-2">
+                <flux:input wire:model="name" label="Nama" />
             </div>
+        </div>
 
-            <div class="grid gap-4 sm:grid-cols-2">
-                <flux:select wire:model="business_entity_id" label="Badan usaha" placeholder="Pilih badan usaha">
-                    @foreach ($this->businessEntities as $entity)
-                        <flux:select.option value="{{ $entity->id }}">{{ $entity->code }} · {{ $entity->name }}</flux:select.option>
-                    @endforeach
-                </flux:select>
-                <flux:input wire:model="npwp" label="NPWP" />
-            </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <x-select-search wire:model="business_entity_id" label="Badan usaha" placeholder="Pilih badan usaha"
+                :options="$this->businessEntities->map(fn ($entity) => ['value' => $entity->id, 'label' => $entity->code.' · '.$entity->name])" />
+            <flux:input wire:model="npwp" label="NPWP" />
+        </div>
 
-            <flux:textarea wire:model="address" label="Alamat" rows="2" />
+        <flux:textarea wire:model="address" label="Alamat" rows="2" />
 
-            <div class="grid gap-4 sm:grid-cols-2">
-                <flux:select wire:model.live="province_id" label="Provinsi" placeholder="Pilih provinsi">
-                    @foreach ($this->provinces as $province)
-                        <flux:select.option value="{{ $province->id }}">{{ $province->name }}</flux:select.option>
-                    @endforeach
-                </flux:select>
-                <flux:select wire:model="city_id" label="Kota/Kabupaten" placeholder="Pilih kota" :disabled="! $province_id">
-                    @foreach ($this->cities as $city)
-                        <flux:select.option value="{{ $city->id }}">{{ $city->name }}</flux:select.option>
-                    @endforeach
-                </flux:select>
-            </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <x-select-search wire:model.live="province_id" label="Provinsi" placeholder="Pilih provinsi"
+                :options="$this->provinces->map(fn ($province) => ['value' => $province->id, 'label' => $province->name])" />
 
-            <div class="grid gap-4 sm:grid-cols-3">
-                <flux:input wire:model="postal_code" label="Kode pos" />
-                <flux:input wire:model="phone" label="Telepon" />
-                <flux:input wire:model="email" label="Email" type="email" />
-            </div>
+            <x-select-search wire:model="city_id" wire:key="city-select-{{ $province_id ?? 'none' }}"
+                label="Kota/Kabupaten" placeholder="Pilih kota" :disabled="! $province_id"
+                :options="$this->cities->map(fn ($city) => ['value' => $city->id, 'label' => $city->name])" />
+        </div>
 
-            @if ($editingId)
-                <label class="flex items-center gap-2 text-sm text-zinc-700">
-                    <input type="checkbox" wire:model="is_active" class="size-4 rounded accent-[var(--color-accent)]">
-                    Company aktif
-                </label>
-            @endif
+        <div class="grid gap-4 sm:grid-cols-3">
+            <flux:input wire:model="postal_code" label="Kode pos" />
+            <flux:input wire:model="phone" label="Telepon" />
+            <flux:input wire:model="email" label="Email" type="email" />
+        </div>
 
-            <div class="flex justify-end gap-2">
-                <flux:modal.close>
-                    <button type="button" class="h-10 rounded-full border border-zinc-300 px-5 text-sm font-semibold text-zinc-700">Batal</button>
-                </flux:modal.close>
-                <button type="submit" class="h-10 rounded-full bg-accent px-5 text-sm font-semibold text-white">
-                    Simpan
-                </button>
-            </div>
-        </form>
-    </flux:modal>
+        <x-form.active-toggle label="Company aktif" />
+    </x-form-modal>
 </div>
